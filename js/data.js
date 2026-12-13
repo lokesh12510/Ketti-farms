@@ -9,7 +9,7 @@ window.KETTI = {
     { name: "Suganti", phone: "93443 75516", wa: "919344375516" }
   ],
 
-  address: "Achanakal, Kethi, The Nilgiris District, Tamil Nadu",
+  address: "Achanakal, Kethi, The Nilgiris 643215, Tamil Nadu",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Achanakal%2C+Kethi%2C+The+Nilgiris%2C+Tamil+Nadu",
 
   areas: ["Ketti", "Lovedale", "Ooty", "Coonoor"],
