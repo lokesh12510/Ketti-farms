@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ketti Microgreens · Fresh microgreens from Ketti, Nilgiris</title>
+  <meta name="claude:search" content="Website for Ketti Microgreens, a small microgreens farm in the Nilgiris. Visitors browse six varieties shown as illustrated seed packets, read the price list and build an order that opens in WhatsApp. Cream and forest-green page with a tray of hand-drawn sprouts growing across the hero. Farm website, landing page, online shop.">
+  <meta name="description" content="Radish, red amaranth, mustard, pea shoots, sunflower and broccoli microgreens, grown by hand in Achanakal, Ketti and delivered to Ketti, Lovedale, Ooty and Coonoor every Tuesday and Friday.">
+  <meta name="theme-color" content="#0e3d25">
+  <link rel="canonical" href="https://kettifarms.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ketti Microgreens · Freshness from the Nilgiris">
+  <meta property="og:description" content="Fresh microgreens grown by hand in Ketti, delivered every Tuesday and Friday around Ooty and Coonoor.">
+  <meta property="og:image" content="https://kettifarms.com/assets/brand/og-logo.jpg">
+  <link rel="icon" type="image/png" href="assets/brand/logo-sm.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Ketti Microgreens",
+    "parentOrganization": { "@type": "Organization", "name": "Ketti Farms" },
+    "url": "https://kettifarms.com/",
+    "image": "https://kettifarms.com/assets/brand/og-logo.jpg",
+    "telephone": ["+91 94433 49146", "+91 93443 75516"],
+    "address": { "@type": "PostalAddress", "streetAddress": "Achanakal", "addressLocality": "Kethi", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+    "areaServed": ["Ketti", "Lovedale", "Ooty", "Coonoor"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Ketti Microgreens home">
+        <img src="assets/brand/logo-sm.png" alt="" width="52" height="52">
+        <span>Ketti Microgreens</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#varieties">Varieties</a>
+        <a href="#how">How we grow</a>
+        <a href="#prices">Prices</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Delivery</a>
+        <a class="btn btn-sm nav-cta" href="#order">Order now</a>
+      </nav>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="script" data-in="1">Freshness from the Nilgiris</p>
+          <h1 id="hero-title" data-in="2">Small greens,<br>big flavour</h1>
+          <p class="lede" data-in="3">Radish, mustard, sunflower and three more varieties, sown by hand in Achanakal, Ketti and harvested fresh for every delivery around Ooty and Coonoor.</p>
+          <div class="hero-actions" data-in="4">
+            <a class="btn" href="#order">Build your order</a>
+            <a class="btn btn-ghost" href="#prices">See prices</a>
+          </div>
+        </div>
+        <figure class="hero-media" data-in="3">
+          <div class="arch">
+            <video src="assets/video/hands.mp4" poster="assets/video/hands.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hema Malini spreading soil in a seed tray"></video>
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+              <text><textPath href="#ring" textLength="462" lengthAdjust="spacing">Hand sown ✦ Hand harvested ✦ Grown in Ketti ✦</textPath></text></svg>
+            <img src="assets/brand/logo-sm.png" alt="">
+          </div>
+        </figure>
+      </div>
+      <div class="hero-tray" id="heroTray"></div>
+    </section>
+
+    <!-- STRIP -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- VARIETIES -->
+    <section class="section varieties" id="varieties" aria-labelledby="var-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="var-title">Six varieties, cut to order</h2>
+          <p>Each one has its own colour and bite. Mix them, or pick a favourite and use it on everything.</p>
+        </div>
+        <div class="packets" id="packets"></div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="scatter" data-count="9" data-seed="21"></div>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="how-title">From seed to your door</h2>
+          <p>Our greens travel a short drive from the tray to your kitchen, so they arrive crisp.</p>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="step">
+            <div class="step-media"><video src="assets/video/seeds.mp4" poster="assets/video/seeds.jpg" muted loop playsinline preload="none" aria-label="Seeds being spread on a tray of soil"></video></div>
+            <h3><span class="n">1</span>We sow</h3>
+            <p>Seeds go onto trays of soil, spread evenly by hand so every shoot has room.</p>
+          </li>
+          <li class="step">
+            <div class="step-media"><video src="assets/video/trays.mp4" poster="assets/video/trays.jpg" muted loop playsinline preload="none" aria-label="Trays being stacked to keep the seeds dark while they sprout"></video></div>
+            <h3><span class="n">2</span>They grow</h3>
+            <p>Trays rest in the dark to sprout, then move into light. Most varieties are ready in one to two weeks.</p>
+          </li>
+          <li class="step">
+            <div class="step-media"><img src="assets/img/packs-flatlay.jpg" alt="Five clear boxes of freshly cut radish and mustard microgreens" loading="lazy"></div>
+            <h3><span class="n">3</span>We harvest</h3>
+            <p>Greens are cut, weighed and packed into clear boxes lined with tissue to keep them crisp.</p>
+          </li>
+          <li class="step">
+            <div class="step-media"><img src="assets/img/packs-stack.jpg" alt="Stacked boxes of microgreens ready for delivery" loading="lazy"></div>
+            <h3><span class="n">4</span>We deliver</h3>
+            <p>Every Tuesday and Friday to Ketti, Lovedale, Ooty and Coonoor.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section class="section prices" id="prices" aria-labelledby="price-title">
+      <div class="wrap price-grid">
+        <div class="price-board">
+          <h2 id="price-title">Price list</h2>
+          <ul class="price-list" id="priceList"></ul>
+          <p class="fine">Prices may change with the season. We confirm the final price when you order.</p>
+        </div>
+        <aside class="chef">
+          <div class="chef-art" id="chefArt"></div>
+          <h3>For chefs, cafés and hotels</h3>
+          <p>Set up a weekly standing order and we'll grow for your menu. Take chef packs cut fresh, or live trays your kitchen snips as it plates.</p>
+          <ul class="ticks">
+            <li>Free samples for your kitchen to try</li>
+            <li>Delivered Tuesday and Friday</li>
+            <li>Varieties grown to your weekly order</li>
+          </ul>
+          <a class="btn btn-light" id="chefWa" href="#" target="_blank" rel="noopener">Ask for samples on WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="scatter" data-count="7" data-seed="5"></div>
+      <div class="wrap order-grid">
+        <div class="order-intro">
+          <h2 id="order-title">Build your order</h2>
+          <p>Pick what you'd like and we'll open WhatsApp with your order typed out. Send it, and we'll reply to confirm the price and delivery time.</p>
+          <div class="order-photo"><video src="assets/video/sowing.mp4" poster="assets/video/sowing.jpg" muted loop playsinline preload="none" aria-label="Hema Malini and Suganti sowing a tray together"></video></div>
+        </div>
+
+        <form class="order-card" id="orderForm" novalidate>
+          <fieldset>
+            <legend>1. Choose a variety</legend>
+            <div class="chips" id="varChips" role="radiogroup" aria-label="Variety"></div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Choose a pack</legend>
+            <div class="pack-row">
+              <label class="sr" for="packSel">Pack</label>
+              <select id="packSel"></select>
+              <div class="qty" aria-label="Quantity">
+                <button type="button" data-q="-1" aria-label="One less">−</button>
+                <output id="qtyOut" aria-live="polite">1</output>
+                <button type="button" data-q="1" aria-label="One more">+</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-add" id="addBtn">Add to order</button>
+          </fieldset>
+
+          <div class="basket" id="basket" aria-live="polite">
+            <p class="empty" id="emptyMsg">Your order is empty. Choose a variety and pack, then press Add to order.</p>
+            <ul id="basketList"></ul>
+            <p class="total" id="total" hidden></p>
+          </div>
+
+          <fieldset class="details">
+            <legend>3. Delivery details</legend>
+            <div class="row2">
+              <label>Your name<input id="fName" autocomplete="name" placeholder="Your name"></label>
+              <label>Area<select id="fArea"></select></label>
+            </div>
+            <div class="row2">
+              <label>Delivery day<select id="fDay"></select></label>
+              <label>Send order to<select id="fTo"></select></label>
+            </div>
+            <label>Anything else?<textarea id="fNote" rows="2" placeholder="House name, landmark, or a question"></textarea></label>
+          </fieldset>
+          <p class="form-msg" id="formMsg" role="alert"></p>
+          <button type="submit" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.4-.3Z"/></svg>
+            Send order on WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="wrap story-grid">
+        <figure class="story-photo">
+          <img src="assets/img/founders.jpg" alt="Hema Malini and Suganti packing microgreens at home in Ketti" loading="lazy">
+        </figure>
+        <div class="story-copy">
+          <h2 id="story-title">Grown by hand in Ketti</h2>
+          <p>Ketti Microgreens is run by Hema Malini and Suganti from Achanakal, a few minutes from Ketti town. Every tray is sown, watered and cut by the two of us.</p>
+          <p>The cool Nilgiris air suits microgreens well: they grow slowly, stay tender and keep their colour. We started with a handful of trays and now grow six varieties for homes and kitchens across the hills.</p>
+          <p class="sign">Hema Malini &amp; Suganti</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT / DELIVERY -->
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div>
+          <h2 id="visit-title">Where we deliver</h2>
+          <p>We grow in Achanakal, Kethi and deliver every Tuesday and Friday to these areas. Outside them? Message us and we'll see what we can do.</p>
+          <ul class="areas" id="areas"></ul>
+        </div>
+        <div class="contact-cards" id="contacts"></div>
+        <a class="map-card" id="mapLink" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span><strong>Ketti Microgreens</strong><span id="addr"></span><em>Open in Google Maps</em></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <h2 id="faq-title">Good to know</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How long do microgreens stay fresh?</summary>
+            <p>Keep the box in the fridge at 4–8 °C and use the greens within 5 days of harvest. Leave the lid on, and rinse them only when you're about to eat.</p>
+          </details>
+          <details>
+            <summary>How do I eat them?</summary>
+            <p>Raw is best. Scatter a handful over salads, dosa, eggs, soups, sandwiches or rice bowls just before serving, or blend them into a smoothie or chutney.</p>
+          </details>
+          <details>
+            <summary>When do you deliver?</summary>
+            <p>Every Tuesday and Friday to Ketti, Lovedale, Ooty and Coonoor. Send your order on WhatsApp and we'll confirm the delivery time.</p>
+          </details>
+          <details>
+            <summary>Do you supply restaurants and hotels?</summary>
+            <p>Yes. We take weekly standing orders of chef packs (250 g or 500 g, cut fresh) and live trays. Message us for free samples.</p>
+          </details>
+          <details>
+            <summary>How does the weekly home box work?</summary>
+            <p>You get four 50 g packs of mixed varieties each week, paid monthly. Tell us which greens your family likes and we'll fill the box around them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-tray" id="footTray"></div>
+    <div class="wrap foot-grid">
+      <img class="foot-logo" src="assets/brand/logo-white.png" alt="Ketti Microgreens, Ooty, Nilgiris" width="160" height="160" loading="lazy">
+      <div>
+        <p class="foot-tag">Small greens. Big benefits.</p>
+        <p>A Ketti Farms brand · Achanakal, Kethi, The Nilgiris</p>
+        <p id="footContacts"></p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#varieties">Varieties</a>
+        <a href="#prices">Prices</a>
+        <a href="#order">Order</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <p class="wrap copy">© <span id="yr"></span> Ketti Farms. All rights reserved.</p>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/sprouts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
