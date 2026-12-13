@@ -32,14 +32,12 @@
   /* ---------- seed packets ---------- */
   $("#packets").innerHTML = D.varieties.map((v, i) => `
     <article class="packet reveal" style="--tint:${v.tint};--rd:${(i % 3) * .08}s">
-      <div class="win" data-type="${v.id}"></div>
+      <div class="win photo"><picture><source srcset="assets/img/varieties/${v.id}.webp" type="image/webp"><img src="assets/img/varieties/${v.id}.jpg" alt="${v.alt}" width="640" height="420" loading="lazy" decoding="async"></picture></div>
       <h3>${v.name}</h3>
       <p class="taste">${v.taste}</p>
       <p class="uses"><b>Try it in:</b> ${v.uses}</p>
     </article>`).join("");
-  $$(".packet .win").forEach((w, i) => {
-    w.innerHTML = S.tray({ w: 320, h: 150, base: 132, count: 26, seed: 40 + i, types: [w.dataset.type], stagger: .5, jitter: .35, scale: 1, par: "xMidYMax slice" });
-  });
+  $("#credits").innerHTML = D.varieties.map(v => `<li>${v.name}: <a href="${v.credit.source}" target="_blank" rel="noopener">${v.credit.by}</a>, <a href="${v.credit.licenseUrl}" target="_blank" rel="noopener">${v.credit.license}</a></li>`).join("");
 
   /* ---------- scattered sprout drawings ---------- */
   $$(".scatter").forEach(el => S.scatter(el, +el.dataset.count, +el.dataset.seed));
@@ -126,8 +124,13 @@
   packSel.innerHTML = D.orderPacks.map(p => `<option value="${p.id}">${p.label} · ${rupee(p.min)}–${p.max}</option>`).join("");
   $("#fArea").innerHTML = D.areas.map(a => `<option>${a}</option>`).join("") +
     (D.areasOnRequest || []).map(a => `<option>${a} (on request)</option>`).join("") + `<option>Somewhere else</option>`;
-  $("#fDay").innerHTML = D.days.map(d => `<option>${d}</option>`).join("");
-  $("#fTo").innerHTML = D.contacts.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+  /* date picker: earliest tomorrow, latest 60 days out, defaults to the next Tuesday or Friday (local dates) */
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const day = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
+  const fDate = $("#fDate");
+  fDate.min = ymd(day(1)); fDate.max = ymd(day(60));
+  const next = day(1); while (![2, 5].includes(next.getDay())) next.setDate(next.getDate() + 1);
+  fDate.value = ymd(next);
 
   function pickChip(btn) {
     if (btn.getAttribute("aria-disabled") === "true") return;
@@ -182,11 +185,15 @@
     if (!basket.length) { $("#formMsg").textContent = "Add at least one item to your order first."; return; }
     const name = $("#fName").value.trim();
     if (!name) { $("#formMsg").textContent = "Add your name so we know who the order is for."; $("#fName").focus(); return; }
-    const to = D.contacts[+$("#fTo").value];
+    const to = D.contacts[0];
+    const dv = fDate.value;
+    if (!dv || dv < fDate.min || dv > fDate.max) { $("#formMsg").textContent = "Pick a delivery date from tomorrow onwards."; fDate.focus(); return; }
+    const [yy, mm, dd] = dv.split("-").map(Number);
+    const dateText = new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const lines = basket.map(it => `• ${it.q} × ${it.mixed ? "Mixed" : D.varieties.find(v => v.id === it.v).name} – ${it.label}`);
     const note = $("#fNote").value.trim();
     const msg = ["Hello Ketti Microgreens! I'd like to order:", ...lines, "",
-      `Name: ${name}`, `Area: ${$("#fArea").value}`, `Delivery day: ${$("#fDay").value}`,
+      `Name: ${name}`, `Area: ${$("#fArea").value}`, `Delivery date: ${dateText}`,
       note ? `Note: ${note}` : "", "", "(Sent from kettifarms.com)"].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
     const url = wa(to.wa, msg);
     const win = window.open(url, "_blank");
