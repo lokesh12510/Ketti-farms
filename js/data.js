@@ -13,6 +13,8 @@ window.KETTI = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Achanakal%2C+Kethi%2C+The+Nilgiris%2C+Tamil+Nadu",
 
   areas: ["Ketti", "Lovedale", "Ooty", "Coonoor"],
+  /* Shown in the order form; delivery arranged on WhatsApp. */
+  areasOnRequest: ["Kotagiri", "Wellington", "Coimbatore"],
   days: ["Tuesday", "Friday"],
 
   varieties: [

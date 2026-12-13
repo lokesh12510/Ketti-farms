@@ -73,11 +73,12 @@
   const header = $(".site-header"), waFloat = $("#waFloat");
   const links = $$(".nav a[href^='#']:not(.btn)");
   const secs = links.map(a => $(a.getAttribute("href")));
-  let ticking = false;
+  let ticking = false, formInView = false;
+  new IntersectionObserver(([e]) => { formInView = e.isIntersecting; onScroll(); }, { rootMargin: "0px 0px -80px 0px" }).observe($("#orderForm"));
   function onScroll() {
     const y = scrollY;
     header.classList.toggle("scrolled", y > 30);
-    waFloat.classList.toggle("show", y > innerHeight * .8);
+    waFloat.classList.toggle("show", y > innerHeight * .8 && !formInView);
     let cur = -1;
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
     links.forEach((a, i) => a.classList.toggle("active", i === cur));
@@ -123,7 +124,8 @@
   chips.innerHTML = D.varieties.map((v, i) =>
     `<button type="button" class="chip" role="radio" aria-checked="${i === 0}" data-v="${v.id}" style="--c:${COLORS[v.id]}" tabindex="${i === 0 ? 0 : -1}"><i></i>${v.name}</button>`).join("");
   packSel.innerHTML = D.orderPacks.map(p => `<option value="${p.id}">${p.label} · ${rupee(p.min)}–${p.max}</option>`).join("");
-  $("#fArea").innerHTML = D.areas.map(a => `<option>${a}</option>`).join("") + `<option>Somewhere else</option>`;
+  $("#fArea").innerHTML = D.areas.map(a => `<option>${a}</option>`).join("") +
+    (D.areasOnRequest || []).map(a => `<option>${a} (on request)</option>`).join("") + `<option>Somewhere else</option>`;
   $("#fDay").innerHTML = D.days.map(d => `<option>${d}</option>`).join("");
   $("#fTo").innerHTML = D.contacts.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
 
